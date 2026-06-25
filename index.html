@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio Profesional de Cristhian Cornetero Cajo - Analista de Calidad de Software (QA Tester Automatizador). Reduciendo riesgos en producción con pruebas eficientes.">
+    <meta name="author" content="Cristhian Cornetero Cajo">
+    
+    <!-- Open Graph / SEO -->
+    <meta property="og:title" content="Cristhian Cornetero Cajo | QA Automation Engineer Portfolio">
+    <meta property="og:description" content="Especialista en Aseguramiento de Calidad de Software, Automatización de Pruebas y Testing de APIs.">
+    <meta property="og:image" content="assets/avatar.png">
+    <meta property="og:type" content="website">
+
+    <title>Cristhian Cornetero | QA Automation Engineer & Software Quality Analyst</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Custom Cursor for the Bug Hunting Game -->
+    <div class="custom-cursor" id="custom-cursor">
+        <div class="radar-circle"></div>
+        <div class="crosshair-h"></div>
+        <div class="crosshair-v"></div>
+    </div>
+
+    <!-- Floating HUD Elements for Game -->
+    <div class="game-hud" id="game-hud">
+        <div class="hud-stat">
+            <span class="hud-label">SQUASHED BUGS:</span>
+            <span class="hud-val" id="squashed-count">0</span>
+        </div>
+        <button class="btn-exit-game" id="btn-exit-game" title="Salir del Modo QA">
+            <i class="fas fa-times"></i> Salir
+        </button>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#home" class="logo">
+                <i class="fas fa-bug logo-icon"></i>
+                <span>cristhian<span class="accent">.qa</span></span>
+            </a>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link active-link">Inicio</a></li>
+                <li class="nav-item"><a href="#philosophy" class="nav-link">Filosofía QA</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link">Habilidades</a></li>
+                <li class="nav-item"><a href="#experience" class="nav-link">Experiencia</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link">Contacto</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="btn-game-toggle" id="btn-game-toggle" title="Iniciar Modo QA (Buscar Errores)">
+                    <i class="fas fa-crosshairs"></i> <span class="btn-text">Modo QA</span>
+                </button>
+                <div class="nav-toggle" id="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        
+        <!-- Hero Section -->
+        <section class="hero section" id="home">
+            <div class="hero-bg-effect"></div>
+            <div class="hero-container container grid">
+                
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        <span class="badge-text">ISTQB® Certified Tester</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Asegurando la Calidad,<br>
+                        <span class="gradient-text">Reduciendo el Riesgo</span>
+                    </h1>
+                    
+                    <p class="hero-description">
+                        Soy <strong>Cristhian Cornetero Cajo</strong>, QA Tester Funcional y Automatizador. Me especializo en encontrar fallas de software antes, durante el pase y después de producción. Domino herramientas de automatización, APIs y metodologías ágiles para llevar el software al siguiente nivel.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">
+                            <i class="fas fa-paper-plane icon-left"></i> Trabajemos Juntos
+                        </a>
+                        <button class="btn btn-secondary" id="hero-game-btn">
+                            <i class="fas fa-bug icon-left text-red"></i> Iniciar Escaneo (Modo QA)
+                        </button>
+                    </div>
+
+                    <!-- Modern Stats in Hero -->
+                    <div class="hero-stats grid">
+                        <div class="stat-item">
+                            <h3 class="stat-num" data-val="4">4+</h3>
+                            <p class="stat-lbl">Años de Experiencia</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 class="stat-num" data-val="1200">1200+</h3>
+                            <p class="stat-lbl">Casos de Prueba Ejecutados</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 class="stat-num" data-val="99">99%</h3>
+                            <p class="stat-lbl">Estabilidad en Producción</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Graphics Column -->
+                <div class="hero-visual">
+                    <!-- Profile Card -->
+                    <div class="avatar-card-wrapper">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar-card">
+                            <div class="avatar-img-container">
+                                <img src="assets/avatar.png" alt="Cristhian Cornetero Avatar" class="avatar-img">
+                            </div>
+                            <div class="avatar-info">
+                                <h3>Cristhian Cornetero</h3>
+                                <p>QA Functional & Automation Analyst</p>
+                                <div class="avatar-status">
+                                    <span class="status-indicator online"></span>
+                                    <span>Disponible para proyectos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive QA Terminal -->
+                    <div class="terminal-wrapper">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">automation_suite.sh</span>
+                            <div class="terminal-lang">BASH</div>
+                        </div>
+                        <div class="terminal-body" id="terminal-body">
+                            <!-- Logs will be appended here dynamically by JavaScript -->
+                            <div class="terminal-line"><span class="t-prompt">$</span> ./run_regression_tests.sh --target=production_env</div>
+                            <div class="terminal-line"><span class="t-info">[INFO]</span> Initializing Selenium Grid Hub...</div>
+                            <div class="terminal-line"><span class="t-info">[INFO]</span> Executing 24 test suites in parallel...</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- QA Philosophy Section -->
+        <section class="philosophy section" id="philosophy">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Mi Enfoque</span>
+                    <h2 class="section-title">Filosofía de Calidad (QA)</h2>
+                    <div class="title-line"></div>
+                </div>
+
+                <div class="philosophy-container grid">
+                    <div class="philosophy-visual">
+                        <div class="scanner-card">
+                            <div class="scanner-laser"></div>
+                            <img src="assets/scanner.png" alt="Inspección de Software de QA" class="scanner-img">
+                            <div class="scanner-overlay-grid"></div>
+                            <!-- Live bug overlay that can be hovered in normal mode -->
+                            <div class="scanner-target-bug" id="scanner-bug">
+                                <i class="fas fa-bug text-red pulse-bug"></i>
+                                <span class="bug-tag">CRITICAL_BUG</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="philosophy-content">
+                        <h3 class="philosophy-lead-title">
+                            “La calidad no es un evento al final del ciclo; es el pilar de cada fase.”
+                        </h3>
+                        <p class="philosophy-text">
+                            Mi objetivo principal como QA es el <strong>Shift-Left Testing</strong> (probar lo antes posible). Al involucrarme desde el análisis de las Historias de Usuario, prevengo malentendidos de negocio, reduzco la fricción técnica y aseguro que el desarrollo avance sobre bases sólidas.
+                        </p>
+
+                        <div class="philosophy-points">
+                            <div class="ph-point">
+                                <div class="ph-icon-box">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                                <div class="ph-point-details">
+                                    <h4>Inspección de Detalle</h4>
+                                    <p>Identifico inconsistencias en flujos front y lógicas back. Mi especialidad es no dejar cabos sueltos, diseñando casos que cubren tanto caminos felices como los alternos.</p>
+                                </div>
+                            </div>
+
+                            <div class="ph-point">
+                                <div class="ph-icon-box">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="ph-point-details">
+                                    <h4>Automatización con Sentido</h4>
+                                    <p>No automatizo por automatizar. Creo suites mantenibles con <strong>Selenium & Cucumber (Java)</strong> enfocadas en regresiones críticas, liberando tiempo para pruebas exploratorias de alto valor.</p>
+                                </div>
+                            </div>
+
+                            <div class="ph-point">
+                                <div class="ph-icon-box">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="ph-point-details">
+                                    <h4>Integración de Inteligencia Artificial</h4>
+                                    <p>Uso herramientas de IA para optimizar la generación de escenarios de pruebas, refactorizar scripts de automatización más rápido y predecir posibles cuellos de botella en la calidad.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="skills section" id="skills">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Mis Superpoderes</span>
+                    <h2 class="section-title">Matriz de Habilidades</h2>
+                    <div class="title-line"></div>
+                </div>
+
+                <div class="skills-grid grid">
+                    
+                    <!-- Skill Card 1: Test Management -->
+                    <div class="skill-card">
+                        <div class="skill-icon-header">
+                            <i class="fas fa-tasks-alt"></i>
+                            <i class="fas fa-clipboard-check main-card-icon"></i>
+                        </div>
+                        <h3>Gestión de Pruebas</h3>
+                        <p class="skill-card-desc">Planificación, diseño y seguimiento meticuloso de casos de prueba.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Jira</span>
+                            <span class="skill-tag">Zephyr</span>
+                            <span class="skill-tag">Xray</span>
+                            <span class="skill-tag">Confluence</span>
+                            <span class="skill-tag">Casos de Uso</span>
+                            <span class="skill-tag">Agile QA</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 2: Automation -->
+                    <div class="skill-card">
+                        <div class="skill-icon-header">
+                            <i class="fas fa-code main-card-icon"></i>
+                        </div>
+                        <h3>Automatización</h3>
+                        <p class="skill-card-desc">Desarrollo de frameworks estables y diseño de pruebas guiadas por comportamiento (BDD).</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Selenium WebDriver</span>
+                            <span class="skill-tag">Cucumber</span>
+                            <span class="skill-tag">Gherkin</span>
+                            <span class="skill-tag">IntelliJ IDEA</span>
+                            <span class="skill-tag">Java 11</span>
+                            <span class="skill-tag">Page Object Model</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 3: APIs & Databases -->
+                    <div class="skill-card">
+                        <div class="skill-icon-header">
+                            <i class="fas fa-network-wired main-card-icon"></i>
+                        </div>
+                        <h3>APIs & Bases de Datos</h3>
+                        <p class="skill-card-desc">Verificación a nivel de servicios y manipulación de datos para generación de estados complejos.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Postman</span>
+                            <span class="skill-tag">SoapUI</span>
+                            <span class="skill-tag">JMeter</span>
+                            <span class="skill-tag">REST / SOAP</span>
+                            <span class="skill-tag">SQL Server</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">MongoDB</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 4: DevOps & Cloud -->
+                    <div class="skill-card">
+                        <div class="skill-icon-header">
+                            <i class="fas fa-cloud-upload-alt main-card-icon"></i>
+                        </div>
+                        <h3>DevOps & Cloud</h3>
+                        <p class="skill-card-desc">Integración de suites de pruebas en flujos de CI/CD para despliegues confiables.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Jenkins</span>
+                            <span class="skill-tag">AWS Amazon</span>
+                            <span class="skill-tag">Azure DevOps</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Bitbucket</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 5: Procesos & UI -->
+                    <div class="skill-card">
+                        <div class="skill-icon-header">
+                            <i class="fas fa-project-diagram main-card-icon"></i>
+                        </div>
+                        <h3>Modelado y Diseño</h3>
+                        <p class="skill-card-desc">Modelado de procesos de negocio y revisión detallada de maquetación frente a UX/UI.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Bizagi</span>
+                            <span class="skill-tag">Camunda</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Miro</span>
+                            <span class="skill-tag">Scrum Framework</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 6: AI & Innovación -->
+                    <div class="skill-card innovation-card">
+                        <div class="skill-icon-header">
+                            <i class="fas fa-brain main-card-icon neon-pulse-icon"></i>
+                        </div>
+                        <h3>IA & Desarrollo Web</h3>
+                        <p class="skill-card-desc">Uso activo de Inteligencia Artificial para acelerar el desarrollo y testing de nuevas aplicaciones.</p>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Prompt Engineering</span>
+                            <span class="skill-tag">HTML5 / CSS3</span>
+                            <span class="skill-tag">JavaScript ES6</span>
+                            <span class="skill-tag">Web Building</span>
+                            <span class="skill-tag">IA Testing Tools</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Timeline Section -->
+        <section class="experience section" id="experience">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">Mi Trayectoria</span>
+                    <h2 class="section-title">Experiencia Laboral</h2>
+                    <div class="title-line"></div>
+                </div>
+
+                <div class="timeline">
+                    
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">Julio 2023 – Enero 2026</div>
+                        <div class="timeline-content card-glow-blue">
+                            <div class="timeline-header-info">
+                                <h3>Analista de Pruebas (QA Tester)</h3>
+                                <span class="timeline-company"><i class="fas fa-building icon-left"></i> Empresa Choucair</span>
+                            </div>
+                            <span class="timeline-client"><strong>Cliente:</strong> Seguros Rimac (Perú)</span>
+                            <ul class="timeline-details">
+                                <li>Encargado del análisis, diseño y ejecución manual de casos de prueba para desarrollos front y back.</li>
+                                <li>Apoyo en la <strong>automatización de pruebas web</strong> en proyecto estratégico de migración a la nube.</li>
+                                <li>Elaboración de estimaciones de esfuerzo para pruebas de historias de usuario en Jira.</li>
+                                <li>Diseño de coberturas y casos de prueba en Zephyr.</li>
+                                <li>Reporte detallado y seguimiento de bugs a través de Figma, Web, AWS, Miro, Camunda y Postman.</li>
+                                <li>Participación activa en ceremonias Scrum (Daily, Sprint Planning, Retrospective y Refinement).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">Diciembre 2021 – Mayo 2023</div>
+                        <div class="timeline-content card-glow-cyan">
+                            <div class="timeline-header-info">
+                                <h3>Analista de Calidad (QA Engineer)</h3>
+                                <span class="timeline-company"><i class="fas fa-building icon-left"></i> Empresa NTT DATA</span>
+                            </div>
+                            <span class="timeline-client"><strong>Cliente:</strong> Telefónica (Perú)</span>
+                            <ul class="timeline-details">
+                                <li>Análisis, diseño y ejecución de casos de prueba tanto manuales como automatizados en proyectos web complejos.</li>
+                                <li>Reporte sistemático de fallos mediante Jira, Confluence, Xray y Miro.</li>
+                                <li>Ejecución de pruebas funcionales de APIs y microservicios mediante Postman y SoapUI.</li>
+                                <li>Mantenimiento y ejecución de scripts automatizados en <strong>Intellij IDEA</strong> integrados en pipelines de <strong>Jenkins</strong>.</li>
+                                <li>Gestión y control de versiones de código de pruebas utilizando Bitbucket y Git.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 (Education / Certifications summary) -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot dot-purple"></div>
+                        <div class="timeline-date">Formación y Certificaciones</div>
+                        <div class="timeline-content card-glow-purple">
+                            <div class="timeline-header-info">
+                                <h3>Ingeniero de Sistemas & Certificaciones</h3>
+                                <span class="timeline-company"><i class="fas fa-graduation-cap icon-left"></i> UNAC / ISTQB</span>
+                            </div>
+                            <div class="education-grid grid">
+                                <div class="edu-card">
+                                    <h4><i class="fas fa-award text-purple icon-left"></i> ISTQB® Certified Tester</h4>
+                                    <p>Foundation Level (CTFL) - Credencial internacional de mejores prácticas en ingeniería de calidad.</p>
+                                </div>
+                                <div class="edu-card">
+                                    <h4><i class="fas fa-university text-purple icon-left"></i> Bachiller en Ingeniería de Sistemas</h4>
+                                    <p>Universidad Nacional del Callao (UNAC). Bases sólidas en arquitectura de software, bases de datos y algoritmos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact section" id="contact">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-subtitle">¿Listo para mejorar tu producto?</span>
+                    <h2 class="section-title">Contáctame</h2>
+                    <div class="title-line"></div>
+                </div>
+
+                <div class="contact-container grid">
+                    
+                    <!-- Contact Info Panel -->
+                    <div class="contact-info">
+                        <h3>Hablemos de tu Proyecto</h3>
+                        <p class="contact-lead">
+                            ¿Quieres reducir la tasa de bugs en producción? ¿Deseas automatizar tus flujos de regresión? Ponte en contacto conmigo para conversar.
+                        </p>
+
+                        <div class="contact-methods">
+                            <div class="contact-card-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h4>Escríbeme por Correo</h4>
+                                    <a href="mailto:cccrisszs@gmail.com">cccrisszs@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-card-item">
+                                <i class="fas fa-phone-alt"></i>
+                                <div>
+                                    <h4>Llamadas / WhatsApp</h4>
+                                    <a href="https://wa.me/51974316885" target="_blank">+51 974 316 885</a>
+                                </div>
+                            </div>
+
+                            <div class="contact-card-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <h4>Ubicación</h4>
+                                    <span>Lima, Perú (Disponible para remoto e híbrido)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-socials">
+                            <a href="https://www.linkedin.com/in/cristhian-cornetero-cajo-702330222" target="_blank" class="social-icon" title="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/cccrisszs" target="_blank" class="social-icon" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="mailto:cccrisszs@gmail.com" class="social-icon" title="Email Directo">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Card -->
+                    <div class="contact-form-card">
+                        <form action="https://formsubmit.co/cccrisszs@gmail.com" method="POST" target="invisible-iframe" class="contact-form" id="contact-form">
+                            <!-- FormSubmit Configuration -->
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_template" value="table">
+                            
+                            <div class="form-group-grid grid">
+                                <div class="form-group">
+                                    <label for="name">Nombre</label>
+                                    <input type="text" id="name" name="name" required placeholder="Tu nombre" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" required placeholder="Tu correo electrónico" class="form-input">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Asunto</label>
+                                <input type="text" id="subject" name="subject" required placeholder="Motivo del contacto" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Mensaje</label>
+                                <textarea id="message" name="message" cols="30" rows="6" required placeholder="Escribe aquí tu mensaje..." class="form-input"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <span class="submit-text">Enviar Mensaje</span>
+                                <i class="fas fa-paper-plane icon-right"></i>
+                            </button>
+                            <div class="form-status" id="form-status"></div>
+                        </form>
+                        <!-- Invisible Iframe to handle form submission cleanly and bypass CORS local limitations -->
+                        <iframe name="invisible-iframe" id="invisible-iframe" style="display:none;"></iframe>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-bottom">
+        <div class="container footer-content text-center">
+            <p>&copy; 2026 Cristhian Cornetero Cajo. Todos los derechos reservados.</p>
+            <p class="footer-subtext">Portafolio diseñado con IA &bull; Foco en Calidad y Estabilidad.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <a href="#" class="scroll-to-top" id="scroll-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- JavaScript Files -->
+    <script src="app.js"></script>
+</body>
+</html>
